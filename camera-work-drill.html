@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI動画 カメラワーク用語ドリル</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --card-hover: #222;
+      --border: #333;
+      --text: #e8e8e8;
+      --text-dim: #999;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #a855f7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    button, .choice, .tab, .filter-btn {
+      touch-action: manipulation; /* iOSの300ms遅延を解消 */
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overscroll-behavior: none;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 40px;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0 16px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .stats .mastered {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+
+    .card-container {
+      margin-bottom: 14px;
+      min-height: 160px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .card .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .card .meaning {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .card .example {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      background: rgba(59, 130, 246, 0.1);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-family: "SF Mono", "Fira Code", monospace;
+      line-height: 1.4;
+      width: 100%;
+    }
+
+    .card .category-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: rgba(168, 85, 247, 0.15);
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 10px;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { opacity: 0.8; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-success {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-warning {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .choice {
+      padding: 14px 14px;
+      min-height: 48px; /* iOS推奨のタップ領域 */
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+    }
+
+    .choice:hover {
+      background: var(--card-hover);
+      border-color: #444;
+    }
+
+    .choice.correct {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice.wrong {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .choice:disabled { cursor: default; }
+
+    .feedback {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 8px 0;
+      min-height: 22px;
+    }
+
+    .feedback.correct { color: var(--success); }
+    .feedback.wrong { color: var(--danger); }
+
+    .score-display {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .score-display strong { color: var(--text); }
+
+    .test-start {
+      text-align: center;
+      padding: 30px 16px;
+    }
+
+    .test-start h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .test-start p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .test-progress {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+
+    .result-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .result-score {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+      margin: 8px 0;
+    }
+
+    .result-score.good { color: var(--success); }
+    .result-score.mid { color: var(--warning); }
+    .result-score.bad { color: var(--danger); }
+
+    .result-percent {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .result-mistakes {
+      text-align: left;
+      margin-top: 16px;
+    }
+
+    .result-mistakes h3 {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: var(--text-dim);
+    }
+
+    .mistake-item {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .mistake-item .wrong-term { color: var(--danger); font-weight: 600; }
+    .mistake-item .correct-term { color: var(--success); font-weight: 600; }
+
+    .history-list { margin-top: 12px; }
+
+    .history-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-item .date {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .history-item .score { font-weight: 700; font-size: 1rem; }
+    .history-item .score.good { color: var(--success); }
+    .history-item .score.mid { color: var(--warning); }
+    .history-item .score.bad { color: var(--danger); }
+
+    .list-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .list-item.mastered { border-color: rgba(34, 197, 94, 0.4); }
+
+    .list-item .term-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .list-item .term-meaning {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .list-item .mastered-badge {
+      font-size: 0.7rem;
+      color: var(--success);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 11px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.7rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎬 カメラワーク用語ドリル</h1>
+      <p>AI動画プロンプト用カメラ用語を覚えよう</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-mode="practice">練習</button>
+      <button class="tab" data-mode="test">テスト</button>
+      <button class="tab" data-mode="list">一覧</button>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+
+    <div class="stats">
+      <span id="cardCounter">1 / 32</span>
+      <span class="mastered" id="masteredCount">覚えた: 0</span>
+    </div>
+
+    <!-- PRACTICE MODE (四択) -->
+    <div id="practiceMode">
+      <div class="card-container">
+        <div class="card">
+          <span class="category-badge" id="practiceCategory">基本</span>
+          <div class="label">この意味の用語は？</div>
+          <div class="meaning" id="practiceMeaning"></div>
+          <div class="example" id="practiceExample" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div id="practiceChoices" class="choices"></div>
+      <div class="feedback" id="practiceFeedback"></div>
+
+      <div class="btn-row" id="practiceActions" style="display:none;">
+        <button class="btn btn-warning" id="btnAgain">もう一度</button>
+        <button class="btn btn-success" id="btnMastered">覚えた</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnShuffle" style="flex:1;">🔀 シャッフル</button>
+      </div>
+    </div>
+
+    <!-- TEST MODE (20問四択) -->
+    <div id="testMode" style="display:none;">
+      <div id="testStart" class="test-start">
+        <h2>20問テスト</h2>
+        <p>ランダムに選ばれた20問に挑戦します。<br>終了後に結果を保存できます。</p>
+        <button class="btn btn-primary" id="btnStartTest" style="max-width:240px;margin:0 auto;">テストを開始する</button>
+        
+        <div style="margin-top:28px;">
+          <h3 style="font-size:0.9rem;color:var(--text-dim);margin-bottom:10px;">過去のテスト結果</h3>
+          <div id="historyList" class="history-list">
+            <div class="empty-state" style="padding:20px;">まだ結果がありません</div>
+          </div>
+          <button class="btn btn-ghost" id="btnClearHistory" style="margin-top:10px;font-size:0.8rem;display:none;">履歴を削除</button>
+        </div>
+      </div>
+
+      <div id="testRunning" style="display:none;">
+        <div class="test-progress">
+          <span id="testQNum">1</span> / 20　｜　正解: <strong id="testScoreLive">0</strong>
+        </div>
+        
+        <div class="card-container">
+          <div class="card">
+            <span class="category-badge" id="testCategory">基本</span>
+            <div class="label">この意味の用語は？</div>
+            <div class="meaning" id="testMeaning"></div>
+          </div>
+        </div>
+
+        <div id="testChoices" class="choices"></div>
+        <div class="feedback" id="testFeedback"></div>
+
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-primary" id="btnTestNext" style="display:none;">次の問題 →</button>
+        </div>
+      </div>
+
+      <div id="testResult" style="display:none;">
+        <div class="result-box">
+          <div style="font-size:0.85rem;color:var(--text-dim);">テスト結果</div>
+          <div class="result-score" id="resultScoreNum">0</div>
+          <div class="result-percent" id="resultPercent">0%</div>
+          <div style="font-size:0.9rem;" id="resultMessage"></div>
+          
+          <div class="result-mistakes" id="resultMistakes" style="display:none;">
+            <h3>間違えた問題</h3>
+            <div id="mistakesList"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-success" id="btnSaveResult">結果を保存する</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btnRetryTest">もう一度挑戦</button>
+          <button class="btn btn-ghost" id="btnBackToStart">トップに戻る</button>
+        </div>
+        <div id="saveMessage" style="text-align:center;font-size:0.85rem;color:var(--success);margin-top:8px;display:none;">
+          ✓ 結果を保存しました
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST MODE -->
+    <div id="listMode" style="display:none;">
+      <div class="filter-row">
+        <button class="filter-btn active" data-cat="all">すべて</button>
+        <button class="filter-btn" data-cat="基本">基本</button>
+        <button class="filter-btn" data-cat="応用">応用</button>
+        <button class="filter-btn" data-cat="質感">質感</button>
+        <button class="filter-btn" data-cat="アングル">アングル</button>
+      </div>
+      <div id="termList"></div>
+    </div>
+
+    <footer>
+      AI動画プロンプト用カメラワーク用語ドリル
+    </footer>
+  </div>
+
+  <script>
+    const TERMS = [
+      { term: "Static camera / Locked-off", meaning: "カメラ完全固定", example: "static camera, locked-off shot", category: "基本" },
+      { term: "Pan left / Pan right", meaning: "水平に振る（カメラ位置は固定）", example: "slow pan left / smooth pan from left to right", category: "基本" },
+      { term: "Tilt up / Tilt down", meaning: "上下に振る（カメラ位置は固定）", example: "tilt up from feet to face", category: "基本" },
+      { term: "Zoom in / Zoom out", meaning: "レンズのズーム（焦点距離を変える）", example: "slow zoom in / gradual zoom out", category: "基本" },
+      { term: "Dolly in / Push in", meaning: "カメラ自体が被写体に近づく", example: "slow dolly in / gentle push in toward the subject", category: "基本" },
+      { term: "Dolly out / Pull out / Pull back", meaning: "カメラ自体が後退する", example: "slow dolly out / smooth pull back revealing the environment", category: "基本" },
+      { term: "Tracking shot", meaning: "被写体を追従する", example: "tracking shot following the subject", category: "基本" },
+      { term: "Truck left / Truck right", meaning: "カメラが横に平行移動", example: "truck left / lateral tracking shot", category: "基本" },
+      { term: "Orbit / Orbit around", meaning: "被写体を中心に回る", example: "slow orbit around the subject / 180-degree orbit clockwise", category: "応用" },
+      { term: "Arc shot", meaning: "部分的な周回（90〜180度）", example: "arc shot around the character", category: "応用" },
+      { term: "Crane up / Crane down", meaning: "クレーンで上下移動", example: "crane up revealing the full scene / slow crane down", category: "応用" },
+      { term: "Pedestal up / Pedestal down", meaning: "カメラが真上・真下に移動", example: "pedestal up", category: "応用" },
+      { term: "Whip pan", meaning: "高速で振るパン", example: "rapid whip pan to the right", category: "応用" },
+      { term: "Dolly zoom", meaning: "ドリーしながらズーム（ヴァーティゴ効果）", example: "dolly zoom / dolly out while zooming in", category: "応用" },
+      { term: "Handheld", meaning: "手持ちの微かな揺れ", example: "handheld camera with subtle shake", category: "質感" },
+      { term: "Steadicam / Gimbal", meaning: "滑らかで安定した追従", example: "steadicam shot / smooth gimbal movement", category: "質感" },
+      { term: "Aerial / Drone shot", meaning: "空撮・ドローン視点", example: "aerial drone shot / slow aerial flyover", category: "質感" },
+      { term: "POV", meaning: "主観視点（一人称）", example: "first-person POV shot", category: "質感" },
+      { term: "Over-the-shoulder", meaning: "肩越しショット", example: "over-the-shoulder shot", category: "質感" },
+      { term: "Low angle", meaning: "ローアングル（下から見上げる）", example: "low angle shot looking up", category: "アングル" },
+      { term: "High angle", meaning: "ハイアングル（上から見下ろす）", example: "high angle shot looking down", category: "アングル" },
+      { term: "Eye-level", meaning: "アイレベル（目線の高さ）", example: "eye-level shot", category: "アングル" },
+      { term: "Bird's eye view / Top-down", meaning: "真上からの俯瞰", example: "bird's eye view / top-down shot", category: "アングル" },
+      { term: "Dutch angle", meaning: "斜めに傾ける（不安感・緊張感）", example: "Dutch angle / canted angle", category: "アングル" },
+      { term: "Extreme close-up (ECU)", meaning: "超クローズアップ（目・唇など）", example: "extreme close-up of the eyes", category: "アングル" },
+      { term: "Close-up (CU)", meaning: "クローズアップ（顔など）", example: "close-up of the face", category: "アングル" },
+      { term: "Medium close-up (MCU)", meaning: "ミディアムクローズアップ（胸から上）", example: "medium close-up from chest up", category: "アングル" },
+      { term: "Medium shot (MS)", meaning: "ミディアムショット（腰から上）", example: "medium shot from waist up", category: "アングル" },
+      { term: "Wide shot (WS)", meaning: "ワイドショット（全身＋環境）", example: "wide shot, full body visible", category: "アングル" },
+      { term: "Extreme wide shot (EWS)", meaning: "超広角・引きのショット", example: "extreme wide establishing shot", category: "アングル" },
+      { term: "Slow / Gentle / Gradual", meaning: "ゆっくり・穏やかに動かす", example: "slow dolly in / gentle push in", category: "基本" },
+      { term: "Smooth / Steady", meaning: "滑らか・安定した動き", example: "smooth cinematic movement", category: "基本" },
+    ];
+
+    let mode = "practice";
+    let currentIndex = 0;
+    let order = [];
+    let mastered = new Set(JSON.parse(localStorage.getItem("cameraMastered") || "[]"));
+    let practiceAnswered = false;
+    let currentPractice = null;
+
+    // Test
+    let testQuestions = [];
+    let testIndex = 0;
+    let testScore = 0;
+    let testAnswered = false;
+    let testMistakes = [];
+    let currentTestQ = null;
+    let lastTestResult = null;
+    let listFilter = "all";
+
+    function init() {
+      order = TERMS.map((_, i) => i);
+      shuffle(order);
+      updateProgress();
+      renderPractice();
+      renderHistory();
+      bindEvents();
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function saveMastered() {
+      localStorage.setItem("cameraMastered", JSON.stringify([...mastered]));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const pct = (mastered.size / TERMS.length) * 100;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("masteredCount").textContent = `覚えた: ${mastered.size} / ${TERMS.length}`;
+    }
+
+    // ===== PRACTICE (四択) =====
+    function renderPractice() {
+      practiceAnswered = false;
+      document.getElementById("practiceFeedback").textContent = "";
+      document.getElementById("practiceActions").style.display = "none";
+      document.getElementById("practiceExample").style.display = "none";
+
+      const realIdx = order[currentIndex];
+      currentPractice = TERMS[realIdx];
+
+      document.getElementById("practiceCategory").textContent = currentPractice.category;
+      document.getElementById("practiceMeaning").textContent = currentPractice.meaning;
+      document.getElementById("cardCounter").textContent = `${currentIndex + 1} / ${order.length}`;
+
+      // 4 choices
+      const choices = [currentPractice.term];
+      while (choices.length < 4) {
+        const r = TERMS[Math.floor(Math.random() * TERMS.length)].term;
+        if (!choices.includes(r)) choices.push(r);
+      }
+      shuffle(choices);
+
+      const container = document.getElementById("practiceChoices");
+      container.innerHTML = "";
+      choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice";
+        btn.textContent = c;
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          selectPractice(btn, c);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function selectPractice(btn, selected) {
+      if (practiceAnswered) return;
+      practiceAnswered = true;
+
+      const correct = selected === currentPractice.term;
+      if (correct) {
+        btn.classList.add("correct");
+        document.getElementById("practiceFeedback").textContent = "正解！";
+        document.getElementById("practiceFeedback").className = "feedback correct";
+      } else {
+        btn.classList.add("wrong");
+        document.getElementById("practiceFeedback").textContent = `不正解… 正解は「${currentPractice.term}」`;
+        document.getElementById("practiceFeedback").className = "feedback wrong";
+        document.querySelectorAll("#practiceChoices .choice").forEach(b => {
+          if (b.textContent === currentPractice.term) b.classList.add("correct");
+        });
+      }
+
+      document.querySelectorAll("#practiceChoices .choice").forEach(b => b.disabled = true);
+
+      // show example
+      document.getElementById("practiceExample").textContent = currentPractice.example;
+      document.getElementById("practiceExample").style.display = "block";
+
+      document.getElementById("practiceActions").style.display = "flex";
+    }
+
+    function nextPractice() {
+      currentIndex = (currentIndex + 1) % order.length;
+      renderPractice();
+    }
+
+    function markMastered() {
+      const realIdx = order[currentIndex];
+      mastered.add(realIdx);
+      saveMastered();
+      nextPractice();
+    }
+
+    // ===== TEST (20問四択) =====
+    function startTest() {
+      const indices = TERMS.map((_, i) => i);
+      shuffle(indices);
+      testQuestions = indices.slice(0, 20).map(i => TERMS[i]);
+      testIndex = 0;
+      testScore = 0;
+      testMistakes = [];
+      testAnswered = false;
+
+      document.getElementById("testStart").style.display = "none";
+      document.getElementById("testRunning").style.display = "block";
+      document.getElementById("testResult").style.display = "none";
+      document.getElementById("saveMessage").style.display = "none";
+      document.getElementById("btnSaveResult").disabled = false;
+
+      showTestQuestion();
+    }
+
+    function showTestQuestion() {
+      testAnswered = false;
+      document.getElementById("testFeedback").textContent = "";
+      document.getElementById("btnTestNext").style.display = "none";
+
+      currentTestQ = testQuestions[testIndex];
+      document.getElementById("testQNum").textContent = testIndex + 1;
+      document.getElementById("testScoreLive").textContent = testScore;
+      document.getElementById("testCategory").textContent = currentTestQ.category;
+      document.getElementById("testMeaning").textContent = currentTestQ.meaning;
+
+      const choices = [currentTestQ.term];
+      while (choices.length < 4) {
+        const r = TERMS[Math.floor(Math.random() * TERMS.length)].term;
+        if (!choices.includes(r)) choices.push(r);
+      }
+      shuffle(choices);
+
+      const container = document.getElementById("testChoices");
+      container.innerHTML = "";
+      choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice";
+        btn.textContent = c;
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          selectTest(btn, c);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function selectTest(btn, selected) {
+      if (testAnswered) return;
+      testAnswered = true;
+
+      const correct = selected === currentTestQ.term;
+      if (correct) {
+        testScore++;
+        btn.classList.add("correct");
+        document.getElementById("testFeedback").textContent = "正解！";
+        document.getElementById("testFeedback").className = "feedback correct";
+      } else {
+        btn.classList.add("wrong");
+        document.getElementById("testFeedback").textContent = `不正解… 正解は「${currentTestQ.term}」`;
+        document.getElementById("testFeedback").className = "feedback wrong";
+        document.querySelectorAll("#testChoices .choice").forEach(b => {
+          if (b.textContent === currentTestQ.term) b.classList.add("correct");
+        });
+        testMistakes.push({
+          meaning: currentTestQ.meaning,
+          correct: currentTestQ.term,
+          selected: selected
+        });
+      }
+
+      document.querySelectorAll("#testChoices .choice").forEach(b => b.disabled = true);
+      document.getElementById("testScoreLive").textContent = testScore;
+      document.getElementById("btnTestNext").style.display = "block";
+    }
+
+    function nextTestQuestion() {
+      testIndex++;
+      if (testIndex >= 20) {
+        showTestResult();
+      } else {
+        showTestQuestion();
+      }
+    }
+
+    function showTestResult() {
+      document.getElementById("testRunning").style.display = "none";
+      document.getElementById("testResult").style.display = "block";
+
+      const percent = Math.round((testScore / 20) * 100);
+      const scoreEl = document.getElementById("resultScoreNum");
+      scoreEl.textContent = `${testScore} / 20`;
+      scoreEl.className = "result-score " + (percent >= 80 ? "good" : percent >= 50 ? "mid" : "bad");
+
+      document.getElementById("resultPercent").textContent = `${percent}%`;
+
+      let msg = "";
+      if (percent === 100) msg = "完璧！全問正解です 🎉";
+      else if (percent >= 80) msg = "素晴らしい！かなり定着しています";
+      else if (percent >= 60) msg = "まずまずです。間違えたところを復習しましょう";
+      else msg = "もう少し練習が必要です。練習モードで復習を！";
+      document.getElementById("resultMessage").textContent = msg;
+
+      const mistakesBox = document.getElementById("resultMistakes");
+      const mistakesList = document.getElementById("mistakesList");
+      if (testMistakes.length > 0) {
+        mistakesBox.style.display = "block";
+        mistakesList.innerHTML = testMistakes.map(m => `
+          <div class="mistake-item">
+            <div style="color:var(--text-dim);font-size:0.8rem;margin-bottom:2px;">${m.meaning}</div>
+            <div>あなたの答え: <span class="wrong-term">${m.selected}</span></div>
+            <div>正解: <span class="correct-term">${m.correct}</span></div>
+          </div>
+        `).join("");
+      } else {
+        mistakesBox.style.display = "none";
+      }
+
+      lastTestResult = {
+        date: new Date().toISOString(),
+        score: testScore,
+        total: 20,
+        percent: percent,
+        mistakes: testMistakes.map(m => m.correct)
+      };
+    }
+
+    function saveTestResult() {
+      if (!lastTestResult) return;
+      const history = JSON.parse(localStorage.getItem("cameraTestHistory") || "[]");
+      history.unshift(lastTestResult);
+      if (history.length > 20) history.length = 20;
+      localStorage.setItem("cameraTestHistory", JSON.stringify(history));
+      
+      document.getElementById("saveMessage").style.display = "block";
+      document.getElementById("btnSaveResult").disabled = true;
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem("cameraTestHistory") || "[]");
+      const container = document.getElementById("historyList");
+      const clearBtn = document.getElementById("btnClearHistory");
+
+      if (history.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="padding:20px;">まだ結果がありません</div>`;
+        clearBtn.style.display = "none";
+        return;
+      }
+
+      clearBtn.style.display = "block";
+      container.innerHTML = history.map(h => {
+        const d = new Date(h.date);
+        const dateStr = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+        const cls = h.percent >= 80 ? "good" : h.percent >= 50 ? "mid" : "bad";
+        return `
+          <div class="history-item">
+            <div class="date">${dateStr}</div>
+            <div class="score ${cls}">${h.score}/20 (${h.percent}%)</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function clearHistory() {
+      if (confirm("過去のテスト結果をすべて削除しますか？")) {
+        localStorage.removeItem("cameraTestHistory");
+        renderHistory();
+      }
+    }
+
+    // ===== LIST =====
+    function renderList() {
+      const container = document.getElementById("termList");
+      container.innerHTML = "";
+      const filtered = TERMS.filter(t => listFilter === "all" || t.category === listFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">該当する用語がありません</div>`;
+        return;
+      }
+
+      filtered.forEach((t) => {
+        const realIdx = TERMS.indexOf(t);
+        const isMastered = mastered.has(realIdx);
+        const div = document.createElement("div");
+        div.className = "list-item" + (isMastered ? " mastered" : "");
+        div.innerHTML = `
+          <div>
+            <div class="term-name">${t.term}</div>
+            <div class="term-meaning">${t.meaning}</div>
+          </div>
+          ${isMastered ? '<div class="mastered-badge">✓ 覚えた</div>' : ''}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // ===== Events =====
+    function bindEvents() {
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          mode = tab.dataset.mode;
+
+          document.getElementById("practiceMode").style.display = mode === "practice" ? "block" : "none";
+          document.getElementById("testMode").style.display = mode === "test" ? "block" : "none";
+          document.getElementById("listMode").style.display = mode === "list" ? "block" : "none";
+
+          if (mode === "test") {
+            document.getElementById("testStart").style.display = "block";
+            document.getElementById("testRunning").style.display = "none";
+            document.getElementById("testResult").style.display = "none";
+            renderHistory();
+          }
+          if (mode === "list") renderList();
+          if (mode === "practice") renderPractice();
+        });
+      });
+
+      document.getElementById("btnMastered").addEventListener("click", markMastered);
+      document.getElementById("btnAgain").addEventListener("click", nextPractice);
+      document.getElementById("btnShuffle").addEventListener("click", () => {
+        shuffle(order);
+        currentIndex = 0;
+        renderPractice();
+      });
+
+      document.getElementById("btnStartTest").addEventListener("click", startTest);
+      document.getElementById("btnTestNext").addEventListener("click", nextTestQuestion);
+      document.getElementById("btnSaveResult").addEventListener("click", saveTestResult);
+      document.getElementById("btnRetryTest").addEventListener("click", startTest);
+      document.getElementById("btnBackToStart").addEventListener("click", () => {
+        document.getElementById("testStart").style.display = "block";
+        document.getElementById("testRunning").style.display = "none";
+        document.getElementById("testResult").style.display = "none";
+        document.getElementById("btnSaveResult").disabled = false;
+        document.getElementById("saveMessage").style.display = "none";
+        renderHistory();
+      });
+      document.getElementById("btnClearHistory").addEventListener("click", clearHistory);
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          listFilter = btn.dataset.cat;
+          renderList();
+        });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
